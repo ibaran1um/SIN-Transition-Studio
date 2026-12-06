@@ -82,7 +82,13 @@ export function rebuild(project, { replaceAll = false } = {}) {
 
 export const actions = {
   regenerateAll(p) {
+    const themeId = p.gen.theme;
+    const rng = createRng(newSeed());
+    p.palette = paletteFromPreset(presetById(rng.pick(themeById(themeId).palettes)), p.palette);
+    const r = randomRatios(p.palette, rng);
+    KEYS.forEach((k) => { p.palette[k].ratio = r[k]; });
     p.gen.seeds = { design: newSeed(), motion: newSeed() };
+    p.gen.density = decideDensity(themeId, p.palette, p.gen.seeds.design);
     rebuild(p, { replaceAll: true });
   },
   regenerateDesign(p) {
@@ -101,15 +107,8 @@ export const actions = {
     KEYS.forEach((k) => { p.palette[k].ratio = r[k]; });
     rebuild(p);
   },
-  applyTheme(p, themeId) {
+  selectTheme(p, themeId) {
     p.gen.theme = themeId;
-    const rng = createRng(newSeed());
-    p.palette = paletteFromPreset(presetById(rng.pick(themeById(themeId).palettes)), p.palette);
-    const r = randomRatios(p.palette, rng);
-    KEYS.forEach((k) => { p.palette[k].ratio = r[k]; });
-    p.gen.seeds = { design: newSeed(), motion: newSeed() };
-    p.gen.density = decideDensity(themeId, p.palette, p.gen.seeds.design);
-    rebuild(p, { replaceAll: true });
   },
   applyPreset(p, presetId) {
     p.palette = paletteFromPreset(presetById(presetId), p.palette);

@@ -44,7 +44,7 @@ export function initGeneratePane(store, { onGenerated } = {}) {
     $('themeButtons'),
     THEMES.map((t) => ({ label: t.label, value: t.id })),
     () => store.project.gen.theme,
-    (id) => update((p) => actions.applyTheme(p, id)),
+    (id) => update((p) => actions.selectTheme(p, id)),
   ));
 
   $('generateBtn').addEventListener('click', () => { update((p) => actions.regenerateAll(p)); onGenerated?.(); });
