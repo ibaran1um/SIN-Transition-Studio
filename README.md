@@ -10,10 +10,11 @@
 - いばらにうむ（[@IbaraTamaki](https://x.com/IbaraTamaki)）
 - 九十九ヌイ（[@Nui_2929](https://x.com/Nui_2929)）
 
-## 動かし方
-- GitHub Pages：このフォルダの中身をリポジトリ直下に置き、Settings → Pages で公開。
-- ローカル確認：ES Modules を使うため `index.html` の直接ダブルクリックでは動きません。
-  `python -m http.server` などでローカルサーバーを立てて開いてください。
+## ローカルでの動かし方
+オンラインで使う場合は、インストールは不要です。上のURLから開いてください。
+
+- ES Modules を使うため、`index.html` をダブルクリックして直接開いても動きません。
+- このフォルダで `python -m http.server` などを実行してローカルサーバーを立て、表示されたアドレス（例：http://localhost:8000/）をブラウザで開いてください。
 - 対応ブラウザ：Chrome（書き出しに WebCodecs を使用）。Chrome 以外のブラウザは未対応・未確認です。
 
 ## 更新するとき（キャッシュ対策）
