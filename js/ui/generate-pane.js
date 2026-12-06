@@ -196,7 +196,7 @@ export function initGeneratePane(store, { onGenerated } = {}) {
     $('densityButtons'),
     DENSITIES.map((d) => ({ label: d.label, value: d.id })),
     () => store.project.gen.density,
-    (id) => update((p) => { p.gen.density = id; rebuild(p); }),
+    (id) => update((p) => { if (id === 'none') { actions.setNoDecor(p); return; } p.gen.density = id; rebuild(p); }),
   ));
 
   const poly = (n, r) => Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / n; return `${(r * Math.cos(a)).toFixed(1)},${(r * Math.sin(a)).toFixed(1)}`; }).join(' ');
@@ -218,8 +218,16 @@ export function initGeneratePane(store, { onGenerated } = {}) {
   auto.dataset.id = '';
   auto.innerHTML = '<svg viewBox="-55 -55 110 110"><text x="0" y="16" text-anchor="middle" font-size="44" fill="currentColor">AUTO</text></svg>おまかせ';
   auto.title = 'テーマに合わせて選ぶ';
-  auto.addEventListener('click', () => update((p) => { p.gen.decorShapes = []; rebuild(p); }));
+  auto.addEventListener('click', () => update((p) => actions.setDecorShapes(p, [])));
   decorBox.appendChild(auto);
+  const none = document.createElement('button');
+  none.className = 'decor-shape';
+  none.dataset.id = '';
+  none.dataset.none = '1';
+  none.innerHTML = '<svg viewBox="-55 -55 110 110" aria-hidden="true"><circle r="36" fill="none" stroke="currentColor" stroke-width="8"/><line x1="-25" y1="25" x2="25" y2="-25" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg>図形なし';
+  none.title = '装飾を置かない';
+  none.addEventListener('click', () => update((p) => actions.setNoDecor(p)));
+  decorBox.appendChild(none);
   for (const c of DECOR_CHOICES) {
     const b = document.createElement('button');
     b.className = 'decor-shape';
@@ -227,10 +235,9 @@ export function initGeneratePane(store, { onGenerated } = {}) {
     b.title = c.label;
     b.innerHTML = `<svg viewBox="-55 -55 110 110" aria-hidden="true">${iconFor(c.id)}</svg>${c.label}`;
     b.addEventListener('click', () => update((p) => {
-      const set = new Set(p.gen.decorShapes || []);
+      const set = new Set(p.gen.density === 'none' ? [] : p.gen.decorShapes || []);
       if (set.has(c.id)) set.delete(c.id); else set.add(c.id);
-      p.gen.decorShapes = DECOR_CHOICES.map((x) => x.id).filter((id) => set.has(id));
-      rebuild(p);
+      actions.setDecorShapes(p, DECOR_CHOICES.map((x) => x.id).filter((id) => set.has(id)));
     }));
     decorBox.appendChild(b);
   }
@@ -289,9 +296,10 @@ export function initGeneratePane(store, { onGenerated } = {}) {
     ['generateBtn', 'regenDesignBtn', 'regenMotionBtn'].forEach((id) => { $(id).disabled = errors.length > 0; });
     document.querySelectorAll('#themeButtons button').forEach((b) => { b.disabled = false; });
 
-    const chosen = new Set(project.gen.decorShapes || []);
+    const noDecor = project.gen.density === 'none';
+    const chosen = new Set(noDecor ? [] : project.gen.decorShapes || []);
     decorBox.querySelectorAll('.decor-shape').forEach((b) => {
-      const on = b.dataset.id ? chosen.has(b.dataset.id) : chosen.size === 0;
+      const on = b.dataset.none ? noDecor : b.dataset.id ? chosen.has(b.dataset.id) : !noDecor && chosen.size === 0;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', String(on));
     });

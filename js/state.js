@@ -88,7 +88,7 @@ export const actions = {
     const r = randomRatios(p.palette, rng);
     KEYS.forEach((k) => { p.palette[k].ratio = r[k]; });
     p.gen.seeds = { design: newSeed(), motion: newSeed() };
-    p.gen.density = decideDensity(themeId, p.palette, p.gen.seeds.design);
+    if (p.gen.density !== 'none') p.gen.density = decideDensity(themeId, p.palette, p.gen.seeds.design);
     rebuild(p, { replaceAll: true });
   },
   regenerateDesign(p) {
@@ -105,6 +105,16 @@ export const actions = {
     p.palette = paletteFromPreset(presetById(rng.pick(theme.palettes)), p.palette);
     const r = randomRatios(p.palette, rng);
     KEYS.forEach((k) => { p.palette[k].ratio = r[k]; });
+    rebuild(p);
+  },
+  setNoDecor(p) {
+    p.gen.density = 'none';
+    p.gen.decorShapes = [];
+    rebuild(p);
+  },
+  setDecorShapes(p, shapes) {
+    p.gen.decorShapes = shapes;
+    if (p.gen.density === 'none') p.gen.density = decideDensity(p.gen.theme, p.palette, p.gen.seeds.design);
     rebuild(p);
   },
   selectTheme(p, themeId) {

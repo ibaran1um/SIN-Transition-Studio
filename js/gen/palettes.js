@@ -34,6 +34,7 @@ export const THEMES = [
 export const CONCRETE_THEMES = ['elegant', 'digital', 'pop'];
 
 export const DENSITIES = [
+  { id: 'none', label: 'なし', decor: [0, 0] },
   { id: 'simple', label: 'シンプル', decor: [3, 5] },
   { id: 'standard', label: '標準', decor: [6, 15] },
   { id: 'decorative', label: '装飾的', decor: [16, 30] },
