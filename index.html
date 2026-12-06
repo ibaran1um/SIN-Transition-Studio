@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transition Studio</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css?v=0.6.0-20261206-1231">
+  <script type="importmap">
+  {
+    "imports": {
+      "./js/anim.js": "./js/anim.js?v=0.6.0-20261206-1231",
+      "./js/assets.js": "./js/assets.js?v=0.6.0-20261206-1231",
+      "./js/color.js": "./js/color.js?v=0.6.0-20261206-1231",
+      "./js/export/exporter.js": "./js/export/exporter.js?v=0.6.0-20261206-1231",
+      "./js/export/png.js": "./js/export/png.js?v=0.6.0-20261206-1231",
+      "./js/gen/generator.js": "./js/gen/generator.js?v=0.6.0-20261206-1231",
+      "./js/gen/palettes.js": "./js/gen/palettes.js?v=0.6.0-20261206-1231",
+      "./js/gen/quality.js": "./js/gen/quality.js?v=0.6.0-20261206-1231",
+      "./js/gen/ratio.js": "./js/gen/ratio.js?v=0.6.0-20261206-1231",
+      "./js/gen/rng.js": "./js/gen/rng.js?v=0.6.0-20261206-1231",
+      "./js/ids.js": "./js/ids.js?v=0.6.0-20261206-1231",
+      "./js/layers.js": "./js/layers.js?v=0.6.0-20261206-1231",
+      "./js/main.js": "./js/main.js?v=0.6.0-20261206-1231",
+      "./js/plan.js": "./js/plan.js?v=0.6.0-20261206-1231",
+      "./js/render.js": "./js/render.js?v=0.6.0-20261206-1231",
+      "./js/shapes.js": "./js/shapes.js?v=0.6.0-20261206-1231",
+      "./js/state.js": "./js/state.js?v=0.6.0-20261206-1231",
+      "./js/storage.js": "./js/storage.js?v=0.6.0-20261206-1231",
+      "./js/tree.js": "./js/tree.js?v=0.6.0-20261206-1231",
+      "./js/ui/canvas-tools.js": "./js/ui/canvas-tools.js?v=0.6.0-20261206-1231",
+      "./js/ui/common.js": "./js/ui/common.js?v=0.6.0-20261206-1231",
+      "./js/ui/edit-pane.js": "./js/ui/edit-pane.js?v=0.6.0-20261206-1231",
+      "./js/ui/generate-pane.js": "./js/ui/generate-pane.js?v=0.6.0-20261206-1231",
+      "./js/ui/selection.js": "./js/ui/selection.js?v=0.6.0-20261206-1231",
+      "./js/version.js": "./js/version.js?v=0.6.0-20261206-1231",
+      "./vendor/fflate-0.8.3.mjs": "./vendor/fflate-0.8.3.mjs?v=0.6.0-20261206-1231",
+      "./vendor/gifenc-1.0.3.esm.js": "./vendor/gifenc-1.0.3.esm.js?v=0.6.0-20261206-1231",
+      "./vendor/mediabunny-1.46.0.min.mjs": "./vendor/mediabunny-1.46.0.min.mjs?v=0.6.0-20261206-1231"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <label class="theme-switch" title="ライト／ダーク切り替え">
+        <span>ライト</span>
+        <input type="checkbox" id="themeToggle" aria-label="ダークモード">
+        <span class="switch-track"><span class="switch-thumb"></span></span>
+        <span>ダーク</span>
+      </label>
+      <h1 class="app-title">Transition Studio <span class="app-version" id="appVersion" title="ビルド 20261206-1231">v0.6.0</span></h1>
+      <div class="history-btns">
+        <button class="icon-btn" id="undoBtn" title="元に戻す（Ctrl＋Z）" aria-label="元に戻す"><svg viewBox="0 0 24 24"><path d="M9 7V3L2 9l7 6v-4h6a4 4 0 0 1 0 8h-3v3h3a7 7 0 0 0 0-14z"/></svg></button>
+        <button class="icon-btn" id="redoBtn" title="やり直す（Ctrl＋Y）" aria-label="やり直す"><svg viewBox="0 0 24 24"><path d="M15 7V3l7 6-7 6v-4H9a4 4 0 0 0 0 8h3v3H9A7 7 0 0 1 9 7z"/></svg></button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" role="tab" data-tab="generate">生成</button>
+      <button class="tab" role="tab" data-tab="edit">編集</button>
+      <button class="tab" role="tab" data-tab="export">出力</button>
+      <button class="tab tab-clear" id="clearBtn" title="すべて初期状態に戻す">クリア</button>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <section class="preview-area">
+      <div class="stage" id="stage">
+        <div class="canvas-wrap bg-checker" id="canvasWrap">
+          <canvas id="preview"></canvas>
+          <canvas id="overlay" class="overlay"></canvas>
+        </div>
+      </div>
+
+      <div class="transport">
+        <button class="icon-btn" id="playBtn" title="再生" aria-label="再生">
+          <svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>
+        </button>
+        <button class="icon-btn" id="pauseBtn" title="一時停止" aria-label="一時停止">
+          <svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        </button>
+        <button class="icon-btn" id="stopBtn" title="停止（先頭へ戻る）" aria-label="停止して先頭へ戻る">
+          <svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></svg>
+        </button>
+        <span class="divider"></span>
+        <input type="range" id="seek" min="0" max="3" step="0.001" value="0" aria-label="シークバー">
+        <span class="time" id="timeLabel">0.00 / 3.00 秒</span>
+        <span class="frame" id="frameLabel">1 / 90</span>
+        <button class="icon-btn toggle is-on" id="loopBtn" title="ループ再生" aria-label="ループ再生" aria-pressed="true">
+          <svg viewBox="0 0 24 24"><path d="M7.2 8.2c-2 0-3.7 1.7-3.7 3.8s1.7 3.8 3.7 3.8c3.6 0 6-7.6 9.6-7.6 2 0 3.7 1.7 3.7 3.8s-1.7 3.8-3.7 3.8c-3.6 0-6-7.6-9.6-7.6z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+      </div>
+
+      <div class="below-preview">
+        <button class="btn primary" id="quickExportBtn">出力</button>
+        <div class="bg-mode">
+          <span class="label">プレビュー背景</span>
+          <div class="segmented" id="bgMode">
+            <button data-bg="checker" class="is-active">市松</button>
+            <button data-bg="color">色</button>
+          </div>
+          <input type="color" id="bgColor" value="#202020" aria-label="プレビュー背景色" disabled>
+          <span class="hint">※確認用。書き出しには含まれません</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="pane is-active" data-pane="generate">
+        <h2 class="pane-title">生成 <small>Color Motion Generator</small></h2>
+
+        <section class="card">
+          <h3>画面サイズ</h3>
+          <div class="segmented wrap" id="sizePresets"></div>
+          <div class="custom-size" id="customSize" hidden>
+            <label>幅 <input type="number" id="customW" min="16" max="3840" step="2"></label>
+            <span>×</span>
+            <label>高さ <input type="number" id="customH" min="16" max="3840" step="2"></label>
+            <span class="hint">16〜3840・偶数</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>テーマ</h3>
+          <div class="segmented wrap" id="themeButtons"></div>
+          <p class="hint">押すと、そのテーマの中で配色・装飾・モーションを一式抽選します。</p>
+        </section>
+
+        <button class="btn primary wide gen-btn" id="generateBtn">生成（全体再生成）</button>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>カラーパレット</h3>
+            <button class="btn small" id="regenPaletteBtn">再生成</button>
+          </div>
+          <div class="ratio-bar" id="ratioBar"></div>
+          <div class="preset-list" id="presetList"></div>
+          <div id="colorRows"></div>
+          <div class="error-box" id="paletteError" role="alert" hidden></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>装飾</h3>
+            <button class="btn small" id="regenDesignBtn">再生成</button>
+          </div>
+          <h4 class="sub-label">デザイン密度</h4>
+          <div class="segmented" id="densityButtons"></div>
+          <h4 class="sub-label">使う図形</h4>
+          <div class="decor-shapes" id="decorShapes"></div>
+          <p class="hint">選んだ図形だけで装飾を作ります（複数選べます）。「おまかせ」はテーマに合わせて選びます。</p>
+          <p class="hint" id="designInfo"></p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>モーション</h3>
+            <button class="btn small" id="regenMotionBtn">再生成</button>
+          </div>
+          <h4 class="sub-label">動画の長さ</h4>
+          <div class="duration-row">
+            <input type="range" id="duration" min="0.5" max="5" step="0.5">
+            <output id="durationLabel">3.0 秒</output>
+          </div>
+          <h4 class="sub-label">イン・メイン・アウト（比率）</h4>
+          <div class="sections" id="sectionRows"></div>
+          <p class="hint" id="motionInfo"></p>
+        </section>
+
+        <section class="card">
+          <h3>チェック</h3>
+          <ul class="checks" id="qualityList"></ul>
+        </section>
+      </div>
+
+      <div class="pane" data-pane="edit">
+        <h2 class="pane-title">編集 <small>Layer Editor</small></h2>
+
+        <div class="edit-toolbar">
+          <button class="btn small" id="editRegenAllBtn" title="デザインとモーションを作り直します（手動編集・追加レイヤーも置き換わります）">全体再生成</button>
+          <button class="btn small" id="editRegenDesignBtn" title="構図・図形・装飾を作り直します（手動レイヤーは残ります）">デザイン再生成</button>
+          <button class="btn small" id="editRegenMotionBtn" title="動き・速度・演出を作り直します（手動レイヤーは残ります）">モーション再生成</button>
+        </div>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>レイヤー</h3>
+            <div class="layer-actions">
+              <div class="menu-wrap">
+                <button class="btn small primary" id="addLayerBtn">＋レイヤーを追加</button>
+                <div class="menu" id="addLayerMenu" hidden></div>
+              </div>
+            </div>
+          </div>
+          <div class="layer-tools">
+            <button class="btn small" id="upBtn" title="手前へ">↑ 手前へ</button>
+            <button class="btn small" id="downBtn" title="奥へ">↓ 奥へ</button>
+            <button class="btn small" id="dupBtn" title="複製（右下に20pxずらします）">複製</button>
+            <button class="btn small danger-text" id="delBtn" title="削除（Deleteキー）">削除</button>
+            <button class="btn small" id="groupBtn" title="選択したレイヤーをグループにまとめます">グループ化</button>
+            <button class="btn small" id="ungroupBtn" title="グループを解除します">グループ解除</button>
+          </div>
+          <ul class="layer-list" id="layerList"></ul>
+          <p class="hint">クリックで選択／Ctrl＋クリックで追加選択／Shift＋クリックで範囲選択。ドラッグで重なり順を変更（グループの上に重ねると中へ入ります）、名前はダブルクリックで変更。マスクは効かせたいレイヤーの上へドラッグして関連付けます。画像はプレビューへドラッグ＆ドロップでも追加できます。</p>
+          <p class="status" id="editMessage" role="status"></p>
+          <input type="file" id="imageFile" accept="image/gif,image/jpeg,image/png,image/webp" multiple hidden>
+        </section>
+
+        <section class="card">
+          <h3>プロパティ</h3>
+          <div id="props"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>アニメーション</h3>
+            <div class="menu-wrap">
+              <button class="btn small primary" id="addAnimBtn">＋アニメーションを追加</button>
+              <div class="menu" id="addAnimMenu" hidden></div>
+            </div>
+          </div>
+          <div id="animList"></div>
+        </section>
+
+        <section class="card">
+          <h3>書き出す区間</h3>
+          <div id="exportSectionRows" class="export-sections"></div>
+          <p class="hint">外した区間は書き出しの総時間から除きます。プレビューは全区間を再生し、シークバー上で外した区間を色分けします。</p>
+        </section>
+      </div>
+
+      <div class="pane" data-pane="export">
+        <h2 class="pane-title">出力 <small>Export</small></h2>
+
+        <section class="card">
+          <h3>画面サイズ・長さ</h3>
+          <p class="summary" id="exportSummary"></p>
+          <p class="hint">画面サイズと長さは「生成」タブで設定します。</p>
+        </section>
+
+        <section class="card">
+          <h3>フレームレート</h3>
+          <div class="segmented" id="fpsOptions"></div>
+        </section>
+
+        <section class="card">
+          <h3>出力形式</h3>
+          <div class="format-list" id="formatList"></div>
+          <div class="mp4-bg" id="mp4BgRow" hidden>
+            <h4 class="sub-label">MP4の背景（透明部分の色）</h4>
+            <div class="segmented" id="mp4BgButtons"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>OBS Transition Point</h3>
+          <p class="obs-point"><strong id="obsPoint">1500</strong> ms</p>
+          <p class="hint">OBSのスティンガー設定の「トランジションポイント」に入力してください（動画全体の真ん中）。</p>
+        </section>
+
+        <section class="card">
+          <h3>プロジェクト</h3>
+          <div class="project-actions">
+            <button class="btn small" id="saveJsonBtn">JSONで保存</button>
+            <button class="btn small" id="loadJsonBtn">JSONを読み込む…</button>
+            <input type="file" id="jsonFile" accept="application/json,.json" hidden>
+          </div>
+          <p class="hint" id="autosaveInfo">「生成」から「編集」へ切り替えたときに、ブラウザ内へ自動保存します。次に開いたときは自動で復元します。</p>
+        </section>
+
+        <section class="card export-run">
+          <button class="btn primary wide" id="exportBtn">書き出す</button>
+          <div class="progress" id="progressWrap" hidden>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="progress-row">
+              <span id="progressText">0 / 0</span>
+              <button class="btn small" id="cancelBtn">キャンセル</button>
+            </div>
+          </div>
+          <p class="status" id="exportStatus" role="status"></p>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="confirmDialog" class="dialog">
+    <form method="dialog">
+      <p id="confirmText"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn">キャンセル</button>
+        <button value="ok" class="btn danger">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="js/main.js?v=0.6.0-20261206-1231"></script>
+</body>
+</html>
