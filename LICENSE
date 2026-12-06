@@ -1,21 +1,32 @@
-MIT License
+Copyright (c) 2026 Ibaran1um All Rights Reserved.
 
-Copyright (c) 2026 シナヰ (https://x.com/snw5574), いばらにうむ (https://x.com/IbaraTamaki), 九十九ヌイ (https://x.com/Nui_2929)
+【ソフトウェア利用規約 / Software License Agreement】
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+本ソフトウェア（ソースコード、スクリプト、スタイル、画像・音声等の構成要素を含む。以下「本ソフト」）の著作権はすべて著作者に帰属します。
+本ソフトの閲覧、アクセス、または利用を開始した時点で、利用者は本規約に同意したものとみなされます。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. 許可される利用（Permitted Uses）
+   - 個人利用・商用利用（業務・配信・イベント等での利用を含む）を問わず、本ソフトを改変せずそのままの状態で利用すること。
+   - 本ソフトの公開ページURLを共有・紹介すること。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. 禁止される行為（Prohibited Uses）
+   著作者による事前の明示的な許可がない限り、以下の行為を一切禁じます。
+   - 本ソフトの全部または一部の複製、転載、再配布、ミラー公開、または再アップロード。
+   - 本ソフトのソースコードや構成要素の全部または一部を流用・改変・翻案し、別のWebアプリ、ツール、作品等として公開・配布・提供すること。
+   - 本ソフトの著作権表示、クレジット、著作者名等を削除・改変する行為、および自身の著作物であると偽る行為（自作発言・改変物の自己著作主張を含む）。
+   - 本ソフト自体、または本ソフトを改変・流用したものを商品・サービス・有料コンテンツ等として販売・提供すること。
+
+3. 免責事項（Disclaimer）
+   本ソフトは「現状有姿（AS IS）」で提供され、明示または黙示を問わずいかなる保証も行いません。本ソフトの利用または利用不能により生じたいかなる損害についても、著作者は責任を負いません。
+
+---
+
+[English Summary]
+All rights reserved. You may use this software as-is for both personal and commercial purposes.
+However, you are STRICTLY PROHIBITED from:
+1. Copying, mirroring, re-uploading, or redistributing this software (in whole or in part).
+2. Modifying, adapting, or reusing any part of the source code or assets to publish, distribute, or provide derivative works, apps, or tools.
+3. Removing or altering copyright notices/credits, or claiming authorship of the software or modified versions.
+4. Selling or commercializing the software itself, or modified/derived versions of it, as a product or service.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

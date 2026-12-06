@@ -4,7 +4,8 @@ import { allLayers } from './tree.js';
 const DB_NAME = 'transition-studio';
 const STORE = 'projects';
 const KEY = 'autosave';
-export const PROJECT_FORMAT = 'transition-studio-project';
+export const PROJECT_FORMAT = 'sin-transition-studio-project';
+const LEGACY_FORMATS = ['transition-studio-project'];
 export const PROJECT_VERSION = 3;
 
 function openDb() {
@@ -42,7 +43,7 @@ export function toJson(project) {
 export function fromJson(text) {
   let data;
   try { data = JSON.parse(text); } catch { throw new Error('JSONとして読み込めませんでした。'); }
-  if (data?.format !== PROJECT_FORMAT || !data.project) throw new Error('Transition Studio のプロジェクトファイルではありません。');
+  if ((data?.format !== PROJECT_FORMAT && !LEGACY_FORMATS.includes(data?.format)) || !data.project) throw new Error('SIN-Transition-Studio のプロジェクトファイルではありません。');
   if (data.version > PROJECT_VERSION) throw new Error('より新しい版で保存されたファイルです。アプリを最新にしてください。');
   return migrate(data.project);
 }

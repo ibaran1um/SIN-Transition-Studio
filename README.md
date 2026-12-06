@@ -1,9 +1,9 @@
-# Transition Studio
+# SIN-Transition-Studio
 
 ブラウザで動くトランジション制作アプリ（OBS Stinger Transition 向け）。
 カラーパレットとテーマを選ぶだけで、透過付きのトランジション動画を生成・書き出しできます。
 
-**▶ アプリを開く：https://ibaran1um.github.io/Transition-Studio/**
+**▶ アプリを開く：https://ibaran1um.github.io/SIN-Transition-Studio/**
 
 ## 製作者
 - シナヰ（[@snw5574](https://x.com/snw5574)）
@@ -41,4 +41,5 @@ node tools/stamp-version.mjs          # バージョンはそのまま、ビル�
 - `vendor/` … バージョン固定で同梱（mediabunny 1.46.0 / gifenc 1.0.3 / fflate 0.8.3、各ライセンス同梱）
 
 ## ライセンス
-MIT License（[LICENSE](LICENSE)）
+Copyright (c) 2026 Ibaran1um All Rights Reserved.
+独自の利用規約です。改変しないままの利用（個人・商用とも）は可能ですが、複製・再配布・改変物の公開・販売などは禁止しています。詳しくは [LICENSE](LICENSE) をご覧ください。

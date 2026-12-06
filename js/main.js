@@ -85,7 +85,7 @@ $('clearBtn').addEventListener('click', async () => {
 $('saveJsonBtn').addEventListener('click', () => {
   const d = new Date();
   const p2 = (n) => String(n).padStart(2, '0');
-  downloadText(toJson(store.project), `transition-studio_${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}.json`);
+  downloadText(toJson(store.project), `SIN-Transition-Studio_${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}.json`);
   toast('プロジェクトをJSONで保存しました。');
 });
 $('loadJsonBtn').addEventListener('click', () => $('jsonFile').click());
@@ -390,5 +390,5 @@ loadAuto().then((saved) => {
   } catch (e) { console.error(e); }
 }).catch(() => {});
 
-console.info(`Transition Studio v${VERSION}（ビルド ${BUILD}）`);
+console.info(`SIN-Transition-Studio v${VERSION}（ビルド ${BUILD}）`);
 window.__ts = { store, player, exportProject, selection, showTab, version: VERSION, build: BUILD };
